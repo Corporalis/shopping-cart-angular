@@ -39,7 +39,6 @@ export class ProductsContainerComponent {
   }
 
   addProductToCart(product: Product): void {
-    console.log('product', product);
     this.store.dispatch(addToCart({ product }));
   }
 }
