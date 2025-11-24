@@ -1,21 +1,20 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { render, screen } from '@testing-library/angular';
 import { ProductsComponent } from './products.component';
 
 describe('ProductsComponent', () => {
-  let component: ProductsComponent;
-  let fixture: ComponentFixture<ProductsComponent>;
+  it('should show products', async () => {
+    await render(ProductsComponent, {
+      inputs: {
+        products: [
+          {
+            id: 1,
+            name: 'Test Product',
+            price: 10,
+          },
+        ],
+      },
+    });
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [ProductsComponent],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(ProductsComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(screen.getByText('Add to Cart')).toBeTruthy();
   });
 });

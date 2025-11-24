@@ -1,5 +1,5 @@
-import { Product } from './product';
+import { CartProduct } from './cartProduct';
 
 export interface CartState {
-  cart: Product[];
+  cart: CartProduct[];
 }

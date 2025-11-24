@@ -1,0 +1,7 @@
+<div class="cart-item">
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.price | currency }}</p>
+    <form class="form-horizontal" [formGroup]="form">
+        <input type="number" min="0" formControlName="quantity" (change)="update($event, product)" />
+    </form>
+</div>

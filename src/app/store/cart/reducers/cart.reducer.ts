@@ -11,12 +11,40 @@ export const initialState: CartState = {
 
 export const cartReducer = createReducer(
   initialState,
-  on(addToCart, (state, { product }) => ({
-    ...state,
-    cart: [...state.cart, product],
-  })),
-  on(removeFromCart, (state, { productId }) => ({
-    ...state,
-    cart: state.cart.filter((product) => product.id !== productId),
-  }))
+  on(addToCart, (state, { product }) => {
+    const cart = [...state.cart].map((cartProduct) =>
+      cartProduct.id === product.id
+        ? { ...cartProduct, quantity: cartProduct.quantity + 1 }
+        : cartProduct
+    );
+
+    const index = cart.findIndex((p) => p.id === product.id);
+
+    if (index === -1) {
+      const newCartProduct = { ...product, quantity: 1 };
+      cart.push(newCartProduct);
+    }
+
+    return {
+      ...state,
+      cart: cart,
+    };
+  }),
+  on(removeFromCart, (state, { productId }) => {
+    const cart = [...state.cart].map((cartProduct) =>
+      cartProduct.id === productId
+        ? { ...cartProduct, quantity: cartProduct.quantity - 1 }
+        : cartProduct
+    );
+
+    const cartProduct = cart.find((product) => product.id === productId);
+
+    return {
+      ...state,
+      cart:
+        cartProduct?.quantity === 0
+          ? state.cart.filter((product) => product.id !== productId)
+          : cart,
+    };
+  })
 );
