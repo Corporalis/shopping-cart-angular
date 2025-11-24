@@ -1,3 +1,4 @@
+import { TestBed } from '@angular/core/testing';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { render, screen } from '@testing-library/angular';
 import { selectCartProducts } from '../../store/cart/selectors/cart.selectors';
@@ -8,7 +9,6 @@ import {
 import { CartItemComponent } from '../cart-item/cart-item.component';
 import { CartContainerComponent } from './cart-container.component';
 import { CartContainerModule } from './cart-container.module';
-import { TestBed } from '@angular/core/testing';
 
 describe('CartContainerComponent', () => {
   it('should render no items', async () => {
