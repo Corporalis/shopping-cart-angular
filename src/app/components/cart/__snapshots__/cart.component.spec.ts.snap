@@ -1,0 +1,7 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CartComponent should render products 1`] = `
+"<div class="cart"><app-cart-item ng-reflect-product="[object Object]"><div class="cart-item"><h2>Test Product</h2><p>$1.00</p><form novalidate="" class="form-horizontal ng-untouched ng-pristine ng-valid" ng-reflect-form="[object Object]"><input type="number" min="0" formcontrolname="quantity" ng-reflect-min="0" ng-reflect-name="quantity" class="ng-untouched ng-pristine ng-valid"></form></div></app-cart-item><!--bindings={
+  "ng-reflect-ng-for-of": "[object Object]"
+}--><!--container--></div>"
+`;

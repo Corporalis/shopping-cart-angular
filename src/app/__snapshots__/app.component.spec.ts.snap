@@ -1,0 +1,3 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AppComponent should create the app 1`] = `"<nav><a routerlinkactive="active" routerlink="/" ng-reflect-router-link="/" ng-reflect-router-link-active="active" ng-reflect-router-link-active-options="[object Object]" href="/" class="active">Products</a><a routerlinkactive="active" routerlink="/cart" ng-reflect-router-link="/cart" ng-reflect-router-link-active="active" href="/cart">Cart</a></nav><main><router-outlet></router-outlet><!--container--></main>"`;
