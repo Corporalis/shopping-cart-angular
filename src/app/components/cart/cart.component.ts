@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -5,7 +6,6 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { CartProduct } from '../../models/cartProduct';
 import { Product } from '../../models/product';
 import { CartItemComponent } from '../cart-item/cart-item.component';
