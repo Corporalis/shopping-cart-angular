@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { Product } from '../../models/product';
@@ -10,24 +9,18 @@ import {
   loadProducts,
 } from '../../store/product/actions/product.actions';
 import { selectAllProducts } from '../../store/product/selectors/product.selectors';
-import { ProductsContainerModule } from './products.container.module';
+import { ProductsComponent } from '../products/products.component';
 
 @Component({
   selector: 'app-products-container',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterOutlet,
-    RouterLink,
-    RouterLinkActive,
-    ProductsContainerModule,
-  ],
+  imports: [CommonModule, ProductsComponent],
   template: `<app-products
     [products]="products$ | async"
     (addProductEvent)="addProductToCart($event)"
   />`,
 })
-export class ProductsContainerComponent {
+export class ProductsContainerComponent implements OnInit {
   products$: Observable<Product[]>;
 
   constructor(private store: Store<State>) {

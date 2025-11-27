@@ -7,12 +7,15 @@ import {
   Output,
   SimpleChanges,
 } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CartProduct } from '../../models/cartProduct';
 import { Product } from '../../models/product';
 
 @Component({
   selector: 'app-cart-item',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './cart-item.component.html',
   styleUrl: './cart-item.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

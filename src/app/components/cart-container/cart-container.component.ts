@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { CartProduct } from '../../models/cartProduct';
@@ -11,19 +10,13 @@ import {
   addToCart,
   removeFromCart,
 } from '../../store/product/actions/product.actions';
-import { CartContainerModule } from './cart-container.module';
+import { CartComponent } from '../cart/cart.component';
 
 @Component({
   selector: 'app-cart-container',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterOutlet,
-    RouterLink,
-    RouterLinkActive,
-    CartContainerModule,
-  ],
+  imports: [CommonModule, CartComponent],
   template: `<app-cart
     [cart]="cart$ | async"
     (removeProductEvent)="removeProductFromCart($event)"
