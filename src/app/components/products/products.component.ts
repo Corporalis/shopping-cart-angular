@@ -7,7 +7,7 @@ import { Product } from '../../models/product';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './products.component.html',
-  styleUrls: ['./products.component.scss'],
+  styleUrl: './products.component.scss',
 })
 export class ProductsComponent implements OnInit {
   @Input() products: Product[] | null = [];

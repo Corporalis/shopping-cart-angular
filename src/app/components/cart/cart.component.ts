@@ -15,7 +15,7 @@ import { CartItemComponent } from '../cart-item/cart-item.component';
   standalone: true,
   imports: [CommonModule, CartItemComponent],
   templateUrl: './cart.component.html',
-  styleUrls: ['./cart.component.scss'],
+  styleUrl: './cart.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CartComponent {

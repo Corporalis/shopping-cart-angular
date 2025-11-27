@@ -6,9 +6,7 @@ import {
   addToCart,
   removeFromCart,
 } from '../../store/product/actions/product.actions';
-import { CartItemComponent } from '../cart-item/cart-item.component';
 import { CartContainerComponent } from './cart-container.component';
-import { CartContainerModule } from './cart-container.module';
 
 describe('CartContainerComponent', () => {
   it('should render no items', async () => {
@@ -23,8 +21,6 @@ describe('CartContainerComponent', () => {
           ],
         }),
       ],
-      imports: [CartContainerModule],
-      declarations: [CartItemComponent],
     });
 
     expect(screen.getByText('Your cart is empty.')).toBeTruthy();
@@ -47,8 +43,6 @@ describe('CartContainerComponent', () => {
           ],
         }),
       ],
-      imports: [CartContainerModule],
-      declarations: [CartItemComponent],
     });
 
     expect(screen.getByText('Product 1')).toBeTruthy();
@@ -69,8 +63,6 @@ describe('CartContainerComponent', () => {
           ],
         }),
       ],
-      imports: [CartContainerModule],
-      declarations: [CartItemComponent],
     });
 
     const store = TestBed.inject(MockStore);
@@ -97,8 +89,6 @@ describe('CartContainerComponent', () => {
           ],
         }),
       ],
-      imports: [CartContainerModule],
-      declarations: [CartItemComponent],
     });
 
     const store = TestBed.inject(MockStore);
@@ -124,8 +114,6 @@ describe('CartContainerComponent', () => {
           ],
         }),
       ],
-      imports: [CartContainerModule],
-      declarations: [CartItemComponent],
     });
 
     const component = fixture.componentInstance;
