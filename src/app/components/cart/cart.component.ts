@@ -2,9 +2,8 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  input,
+  output,
 } from '@angular/core';
 import { CartProduct } from '../../models/cartProduct';
 import { Product } from '../../models/product';
@@ -19,11 +18,9 @@ import { CartItemComponent } from '../cart-item/cart-item.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CartComponent {
-  @Input() cart: CartProduct[] | null = [];
+  cart = input<CartProduct[] | null>([]);
 
-  @Output()
-  public removeProductEvent = new EventEmitter<number>();
+  removeProductEvent = output<number>();
 
-  @Output()
-  public addProductEvent = new EventEmitter<Product>();
+  addProductEvent = output<Product>();
 }

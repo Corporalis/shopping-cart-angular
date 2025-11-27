@@ -1,7 +1,9 @@
 <div class="products">
-    <div *ngFor="let product of products" class="product">
+    @for (product of products(); track product.id) {
+    <div class="product">
         <p>{{ product.name }}</p>
         <p>{{ product.price | currency }}</p>
         <button (click)="addProduct(product)">Add to Cart</button>
     </div>
+    }
 </div>

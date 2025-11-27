@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Product } from '../../models/product';
 
 @Component({
@@ -9,13 +9,10 @@ import { Product } from '../../models/product';
   templateUrl: './products.component.html',
   styleUrl: './products.component.scss',
 })
-export class ProductsComponent implements OnInit {
-  @Input() products: Product[] | null = [];
+export class ProductsComponent {
+  products = input<Product[] | null>([]);
 
-  @Output()
-  public addProductEvent = new EventEmitter<Product>();
-
-  ngOnInit(): void {}
+  addProductEvent = output<Product>();
 
   addProduct(product: Product): void {
     this.addProductEvent.emit(product);

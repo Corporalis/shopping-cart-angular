@@ -2,11 +2,9 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  Output,
-  SimpleChanges,
+  effect,
+  input,
+  output,
 } from '@angular/core';
 import {
   FormBuilder,
@@ -25,30 +23,29 @@ import { Product } from '../../models/product';
   styleUrl: './cart-item.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CartItemComponent implements OnChanges {
+export class CartItemComponent {
   private currentQuantity = 10;
 
-  @Input() product!: CartProduct;
+  product = input.required<CartProduct>();
 
-  @Output()
-  public removeEvent = new EventEmitter<number>();
+  removeEvent = output<number>();
 
-  @Output()
-  public addEvent = new EventEmitter<Product>();
+  addEvent = output<Product>();
 
-  constructor(private formBuilder: FormBuilder) {}
+  form: FormGroup;
 
-  form: FormGroup = this.formBuilder.group({
-    quantity: [this.product?.quantity ?? 0, Validators.required],
-  });
+  constructor(private formBuilder: FormBuilder) {
+    this.form = this.formBuilder.group({
+      quantity: [0, Validators.required],
+    });
 
-  ngOnChanges({
-    product: {
-      currentValue: { quantity },
-    },
-  }: SimpleChanges) {
-    this.form.patchValue({ quantity: quantity });
-    this.currentQuantity = quantity;
+    effect(() => {
+      const product = this.product();
+      if (product) {
+        this.form.patchValue({ quantity: product.quantity });
+        this.currentQuantity = product.quantity;
+      }
+    });
   }
 
   remove(productId: number): void {

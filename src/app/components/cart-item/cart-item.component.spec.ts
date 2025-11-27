@@ -65,16 +65,10 @@ describe('CartItemComponent', () => {
     const component = fixture.componentInstance;
     expect(component.form.value.quantity).toBe(2);
 
+    // Update the input signal by re-rendering with new inputs
     const newProduct = { ...product, quantity: 5 };
-    component.product = newProduct;
-    component.ngOnChanges({
-      product: {
-        currentValue: newProduct,
-        previousValue: product,
-        firstChange: false,
-        isFirstChange: () => false,
-      },
-    });
+    fixture.componentRef.setInput('product', newProduct);
+    fixture.detectChanges();
 
     expect(component.form.value.quantity).toBe(5);
   });

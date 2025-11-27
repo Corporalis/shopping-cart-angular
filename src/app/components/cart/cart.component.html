@@ -1,8 +1,9 @@
 <div class="cart">
-    <app-cart-item *ngFor="let product of cart" [product]="product" (addEvent)="addProductEvent.emit($event)"
+    @for (product of cart(); track product.id) {
+    <app-cart-item [product]="product" (addEvent)="addProductEvent.emit($event)"
         (removeEvent)="removeProductEvent.emit($event)" />
-    @if(!cart?.length)
-    {
+    }
+    @if(!cart()?.length) {
     <p>Your cart is empty.</p>
     }
 </div>
